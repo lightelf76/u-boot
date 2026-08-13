@@ -91,6 +91,12 @@
 			};
 
 			/omit-if-no-ref/
+			i2c3_pb_pins: i2c3-pb-pins {
+				pins = "PB6", "PB7";
+				function = "i2c3";
+			};
+
+			/omit-if-no-ref/
 			i2s1_pins: i2s1-pins {
 				pins = "PG12", "PG13";
 				function = "i2s1";
@@ -172,6 +178,12 @@
 			spi1_wp_pin: spi1-wp-pin {
 				pins = "PD15";
 				function = "spi1";
+			};
+
+			/omit-if-no-ref/
+			uart1_pe_pins: uart1-pe-pins {
+				pins = "PE10", "PE11";
+				function = "uart1";
 			};
 
 			/omit-if-no-ref/

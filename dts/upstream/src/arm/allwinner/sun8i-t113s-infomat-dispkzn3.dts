@@ -72,6 +72,12 @@
 	clock-frequency = <24000000>;
 };
 
+&wdt {
+	clocks = <&dcxo>;
+	clock-names = "hosc";
+	status = "okay";
+};
+
 &ehci0 {
 	status = "okay";
 };
@@ -89,21 +95,23 @@
 		compatible = "atmel,24c02";		/* actually it's a 24AA02E48 */
 		reg = <0x50>;
 		pagesize = <16>;
-		read-only;
 		vcc-supply = <&reg_vcc3v3>;
-
+/*
 		#address-cells = <1>;
 		#size-cells = <1>;
 
 		eth0_macaddress: macaddress@fa {
 			reg = <0xfa 0x06>;
 		};
+*/
 	};
 };
 
 &emac {
+/*
 	nvmem-cells = <&eth0_macaddress>;
 	nvmem-cell-names = "mac-address";
+*/
 	pinctrl-0 = <&rmii_pe_pins>;
 	pinctrl-names = "default";
 	phy-handle = <&ext_rmii_phy>;
@@ -123,11 +131,11 @@
 	pinctrl-0 = <&mmc0_pins>;
 	pinctrl-names = "default";
 	vmmc-supply = <&reg_vcc3v3>;
-        non-removable;
+	non-removable;
 	/*
-        cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;
+	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;
 	disable-wp;
-        */
+	*/
 	bus-width = <4>;
 	status = "okay";
 };

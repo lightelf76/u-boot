@@ -10,6 +10,11 @@
 
 #include "sun8i-t113s.dtsi"
 / {
+	model = "Infomatika DISPKZN3";
+	compatible = "infomat,dispkzn3", "allwinner,sun8i-t113s";
+};
+
+/ {
 	aliases {
 		serial1 = &uart1;
 		ethernet0 = &emac;
@@ -108,6 +113,8 @@
 };
 
 &pwm {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm7_pd_pin>;
 	status = "okay";
 };
 
@@ -148,6 +155,12 @@
 		};
 */
 	};
+};
+
+&ledc {
+	pinctrl-0 = <&ledc_pg_pin>;
+	pinctrl-names = "default";
+	status = "okay";
 };
 
 &emac {
@@ -206,11 +219,6 @@
 &usbphy {
 	usb0_vbus-supply = <&reg_usb0_vbus>;
 	status = "okay";
-};
-
-/ {
-	model = "Infomatika DISPKZN3";
-	compatible = "infomat,dispkzn3", "allwinner,sun8i-t113s";
 };
 
 &cpu0 {
